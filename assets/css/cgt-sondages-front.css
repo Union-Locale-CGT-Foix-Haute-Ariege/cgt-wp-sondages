@@ -1,0 +1,849 @@
+/* ==========================================================================
+   CGT Sondages & Inscriptions — Front-Office (Mobile-first, variables cgt-wp-theme)
+   ========================================================================== */
+
+.cgt-sondages-wrap {
+	max-width: 860px;
+	margin: 0 auto;
+}
+
+.cgt-sondages-hero__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.cgt-sondages-page {
+	padding: 28px 0 48px;
+}
+
+.cgt-sondages-app {
+	--sond-red: var(--cgt-red, #d20012);
+	--sond-red-dark: var(--cgt-red-dark, #a8000e);
+	--sond-red-soft: var(--cgt-red-soft, rgba(210, 0, 18, 0.08));
+	--sond-bg: var(--bg-main, #ffffff);
+	--sond-soft: var(--bg-soft, #f1f3f5);
+	--sond-text: var(--text-main, #1a1a1a);
+	--sond-muted: var(--text-muted, #4a5568);
+	--sond-border: var(--border-card, #cbd5e1);
+	--sond-radius: var(--radius-card, 12px);
+	max-width: 860px;
+	margin: 0 auto;
+	color: var(--sond-text);
+	font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif);
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.cgt-sondages-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	overflow: hidden !important;
+}
+
+.cgt-sondages-card {
+	background: var(--sond-bg);
+	border: 1px solid var(--sond-border);
+	border-radius: var(--sond-radius);
+	padding: 20px;
+	box-shadow: var(--shadow-card, 0 4px 14px rgba(15, 23, 42, 0.05));
+}
+
+.cgt-sondages-head__title {
+	margin: 0 0 10px;
+	font-size: 1.5rem;
+	line-height: 1.25;
+}
+
+.cgt-sondages-meta-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 12px;
+}
+
+.cgt-sondages-meta-pill,
+.cgt-sondages-gauge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 0.875rem;
+	font-weight: 600;
+	background: var(--sond-soft);
+	color: var(--sond-text);
+	border: 1px solid var(--sond-border);
+}
+
+.cgt-sondages-gauge.is-open {
+	background: #ecfdf5;
+	border-color: #6ee7b7;
+	color: #065f46;
+}
+
+.cgt-sondages-gauge.is-waitlist {
+	background: #fffbeb;
+	border-color: #fcd34d;
+	color: #92400e;
+}
+
+.cgt-sondages-gauge.is-full {
+	background: #fef2f2;
+	border-color: #fca5a5;
+	color: #991b1b;
+}
+
+.cgt-sondages-head__desc {
+	font-size: 0.98rem;
+	line-height: 1.6;
+	color: var(--sond-muted);
+}
+
+.cgt-sondages-head__desc p:last-child {
+	margin-bottom: 0;
+}
+
+.cgt-sondages-form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.cgt-sondages-stage__head {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.cgt-sondages-stage__num {
+	flex: 0 0 32px;
+	width: 32px;
+	height: 32px;
+	border-radius: 999px;
+	background: var(--sond-red);
+	color: #ffffff;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.95rem;
+}
+
+.cgt-sondages-stage__title {
+	margin: 0 0 4px;
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+
+.cgt-sondages-stage__hint {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--sond-muted);
+}
+
+.cgt-sondages-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.cgt-sondages-field--full {
+	grid-column: 1 / -1;
+}
+
+.cgt-sondages-app .cgt-field {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.cgt-sondages-app .cgt-label {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--sond-text);
+}
+
+.cgt-sondages-req {
+	color: var(--sond-red);
+	font-weight: 700;
+}
+
+.cgt-sondages-app .cgt-input,
+.cgt-sondages-app .cgt-select,
+.cgt-sondages-app .cgt-textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 10px 12px;
+	font-size: 16px;
+	border: 1px solid var(--sond-border);
+	border-radius: 8px;
+	background: #ffffff;
+	color: var(--sond-text);
+	box-sizing: border-box;
+}
+
+.cgt-sondages-app .cgt-textarea {
+	min-height: 78px;
+}
+
+.cgt-sondages-app .cgt-input:focus,
+.cgt-sondages-app .cgt-select:focus,
+.cgt-sondages-app .cgt-textarea:focus {
+	outline: 2px solid var(--sond-red);
+	outline-offset: 1px;
+	border-color: var(--sond-red);
+}
+
+.cgt-sondages-app .cgt-help {
+	font-size: 0.8rem;
+	color: var(--sond-muted);
+}
+
+/* Stepper [ - ] N [ + ] */
+.cgt-sondages-stepper-box {
+	margin-top: 18px;
+	padding: 14px 16px;
+	border-radius: 10px;
+	background: var(--sond-soft);
+	border: 1px solid var(--sond-border);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.cgt-sondages-stepper-box__label {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 0.9rem;
+}
+
+.cgt-sondages-stepper-box__label span {
+	font-size: 0.82rem;
+	color: var(--sond-muted);
+}
+
+.cgt-sondages-stepper-controls {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	background: #ffffff;
+	padding: 4px 6px;
+	border-radius: 999px;
+	border: 1px solid var(--sond-border);
+}
+
+.cgt-sondages-step-btn {
+	width: 44px;
+	height: 44px;
+	border-radius: 999px;
+	border: none;
+	background: var(--sond-red);
+	color: #ffffff;
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cgt-sondages-step-btn:disabled {
+	background: #cbd5e1;
+	cursor: not-allowed;
+}
+
+.cgt-sondages-step-count {
+	min-width: 140px;
+	text-align: center;
+	font-weight: 700;
+	font-size: 0.95rem;
+}
+
+/* Cartes Participants */
+.cgt-sondages-cards-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cgt-sondages-person {
+	border-left: 4px solid var(--sond-red);
+}
+
+.cgt-sondages-person__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 14px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.cgt-sondages-person__title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 1.05rem;
+}
+
+.cgt-sondages-person__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 9px;
+	border-radius: 999px;
+	background: var(--sond-red-soft);
+	color: var(--sond-red-dark);
+	font-weight: 700;
+	font-size: 0.85rem;
+}
+
+.cgt-sondages-person__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.cgt-sondages-mini-btn {
+	min-height: 38px;
+	padding: 6px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--sond-border);
+	background: #ffffff;
+	color: var(--sond-text);
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 150ms ease, border-color 150ms ease;
+}
+
+.cgt-sondages-mini-btn:hover {
+	background: var(--sond-soft);
+}
+
+.cgt-sondages-mini-btn.is-flash {
+	background: #ecfdf5;
+	border-color: #10b981;
+	color: #065f46;
+}
+
+.cgt-sondages-mini-btn--danger {
+	color: #b91c1c;
+	border-color: #fecaca;
+}
+
+.cgt-sondages-mini-btn--danger:hover {
+	background: #fef2f2;
+}
+
+.cgt-sondages-person__fields {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-top: 10px;
+}
+
+.cgt-sondages-pfield__label {
+	font-weight: 600;
+	font-size: 0.92rem;
+	margin-bottom: 8px;
+}
+
+/* Boutons-pilules tactiles (>= 44px) */
+.cgt-sondages-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.cgt-sondages-pill {
+	position: relative;
+	display: inline-flex;
+	cursor: pointer;
+	margin: 0;
+}
+
+.cgt-sondages-pill input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.cgt-sondages-pill__ui {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 9px 15px;
+	border-radius: 999px;
+	border: 1.5px solid var(--sond-border);
+	background: #ffffff;
+	color: var(--sond-text);
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1.25;
+	user-select: none;
+	transition: all 150ms ease;
+}
+
+.cgt-sondages-pill__check {
+	display: none;
+	font-weight: 800;
+}
+
+.cgt-sondages-pill:hover .cgt-sondages-pill__ui {
+	border-color: var(--sond-red);
+	background: var(--sond-red-soft);
+}
+
+.cgt-sondages-pill input:focus-visible + .cgt-sondages-pill__ui {
+	outline: 2px solid var(--sond-red);
+	outline-offset: 2px;
+}
+
+.cgt-sondages-pill input:checked + .cgt-sondages-pill__ui {
+	background: var(--sond-red);
+	border-color: var(--sond-red);
+	color: #ffffff;
+	box-shadow: 0 2px 8px rgba(210, 0, 18, 0.25);
+}
+
+.cgt-sondages-pill input:checked + .cgt-sondages-pill__ui .cgt-sondages-pill__check {
+	display: inline;
+}
+
+.cgt-sondages-add-guest-row {
+	margin-top: 12px;
+	display: flex;
+	justify-content: center;
+}
+
+.cgt-sondages-add-btn {
+	min-height: 46px;
+	width: 100%;
+	border-style: dashed !important;
+	border-width: 2px !important;
+	font-weight: 700;
+}
+
+/* Boutons submit & feedback */
+.cgt-sondages-submit-row {
+	margin-top: 14px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	align-items: center;
+}
+
+.cgt-sondages-submit-btn {
+	min-height: 48px;
+	padding: 12px 24px;
+	font-size: 1rem;
+	font-weight: 700;
+	flex: 1 1 260px;
+}
+
+.cgt-sondages-cancel-btn {
+	min-height: 48px;
+	color: #b91c1c;
+}
+
+.cgt-sondages-feedback {
+	margin-top: 12px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #991b1b;
+	font-weight: 600;
+	font-size: 0.92rem;
+}
+
+.cgt-sondages-success {
+	border-color: #6ee7b7;
+	background: #f0fdf4;
+}
+
+.cgt-sondages-success__title {
+	margin: 0 0 10px;
+	color: #065f46;
+	font-size: 1.25rem;
+}
+
+.cgt-sondages-edit-box {
+	margin-top: 16px;
+	padding: 14px;
+	background: #ffffff;
+	border: 1px solid #a7f3d0;
+	border-radius: 8px;
+}
+
+.cgt-sondages-edit-box__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.cgt-sondages-edit-box input {
+	flex: 1 1 240px;
+	min-height: 40px;
+	padding: 6px 10px;
+	border: 1px solid var(--sond-border);
+	border-radius: 6px;
+	font-size: 0.85rem;
+}
+
+/* Mode Sondage */
+.cgt-sondages-questions {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.cgt-sondages-question__title {
+	margin: 0 0 12px;
+	font-size: 1.05rem;
+	line-height: 1.35;
+}
+
+.cgt-sondages-question__num {
+	color: var(--sond-red);
+}
+
+.cgt-sondages-question.is-preselected {
+	border-color: var(--sond-red);
+	box-shadow: 0 0 0 3px var(--sond-red-soft);
+}
+
+.cgt-sondages-results-box {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid #d1fae5;
+}
+
+.cgt-sondages-res-bar {
+	margin-bottom: 10px;
+}
+
+.cgt-sondages-res-bar__head {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.88rem;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.cgt-sondages-res-bar__track {
+	height: 10px;
+	border-radius: 999px;
+	background: #e2e8f0;
+	overflow: hidden;
+}
+
+.cgt-sondages-res-bar__fill {
+	height: 100%;
+	background: var(--sond-red);
+	border-radius: 999px;
+}
+
+/* Mode Dates (Framadate) */
+.cgt-sondages-dates-head {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.cgt-sondages-dates-shortcuts {
+	display: flex;
+	gap: 8px;
+}
+
+.cgt-sondages-slots-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.cgt-sondages-slot-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 14px;
+	border: 1px solid #e2e8f0;
+	border-radius: 10px;
+	background: #f8fafc;
+}
+
+.cgt-sondages-slot-row__info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.cgt-sondages-slot-row__info span {
+	font-size: 0.82rem;
+	color: var(--sond-muted);
+}
+
+.cgt-sondages-slot-row__choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.cgt-sondages-slot-btn {
+	position: relative;
+	cursor: pointer;
+	margin: 0;
+}
+
+.cgt-sondages-slot-btn input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+}
+
+.cgt-sondages-slot-btn span {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 8px 14px;
+	border-radius: 8px;
+	border: 1.5px solid var(--sond-border);
+	background: #ffffff;
+	font-weight: 700;
+	font-size: 0.88rem;
+	transition: all 140ms ease;
+}
+
+.cgt-sondages-slot-btn.is-yes input:checked + span {
+	background: #059669;
+	border-color: #059669;
+	color: #ffffff;
+}
+
+.cgt-sondages-slot-btn.is-maybe input:checked + span {
+	background: #d97706;
+	border-color: #d97706;
+	color: #ffffff;
+}
+
+.cgt-sondages-slot-btn.is-no input:checked + span {
+	background: #64748b;
+	border-color: #64748b;
+	color: #ffffff;
+}
+
+.cgt-sondages-mt {
+	margin-top: 14px !important;
+}
+
+.cgt-sondages-best-slot {
+	margin: 10px 0 16px;
+	padding: 12px 14px;
+	border-radius: 8px;
+	background: #ecfdf5;
+	border: 1px solid #6ee7b7;
+	color: #065f46;
+	font-size: 0.95rem;
+}
+
+.cgt-sondages-matrix-wrap {
+	overflow-x: auto;
+}
+
+.cgt-sondages-matrix {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.88rem;
+}
+
+.cgt-sondages-matrix th,
+.cgt-sondages-matrix td {
+	padding: 9px 10px;
+	border: 1px solid #e2e8f0;
+	text-align: center;
+}
+
+.cgt-sondages-matrix th:first-child {
+	text-align: left;
+	min-width: 160px;
+	background: #f8fafc;
+}
+
+.cgt-sondages-matrix thead th {
+	background: #f1f5f9;
+	font-weight: 700;
+}
+
+.cgt-sondages-matrix th.is-best-slot,
+.cgt-sondages-matrix td.is-best-slot {
+	box-shadow: inset 0 0 0 2px #10b981;
+}
+
+.cgt-sondages-best-tag {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: #059669;
+	color: #ffffff;
+	font-size: 0.72rem;
+}
+
+.cgt-sondages-matrix-sub {
+	display: block;
+	font-weight: 400;
+	font-size: 0.78rem;
+	color: var(--sond-muted);
+}
+
+.cgt-sondages-matrix td.cell-yes {
+	background: #d1fae5;
+	color: #065f46;
+	font-weight: 700;
+}
+
+.cgt-sondages-matrix td.cell-maybe {
+	background: #fef3c7;
+	color: #92400e;
+	font-weight: 700;
+}
+
+.cgt-sondages-matrix td.cell-no {
+	background: #f8fafc;
+	color: #94a3b8;
+}
+
+.cgt-sondages-mobile-slots {
+	display: none;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.cgt-sondages-mobile-slot {
+	border: 1px solid var(--sond-border);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.cgt-sondages-mobile-slot.is-best-slot {
+	border-color: #10b981;
+}
+
+.cgt-sondages-mobile-slot summary {
+	padding: 12px 14px;
+	background: #f8fafc;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+}
+
+.cgt-sondages-mobile-slot__counts {
+	display: flex;
+	gap: 6px;
+	font-size: 0.82rem;
+	font-weight: 700;
+}
+
+.cgt-sondages-mobile-slot__counts .badge-yes {
+	color: #065f46;
+}
+
+.cgt-sondages-mobile-slot__counts .badge-maybe {
+	color: #92400e;
+}
+
+.cgt-sondages-mobile-slot__body {
+	padding: 10px 14px;
+}
+
+.cgt-sondages-mobile-slot__body ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cgt-sondages-mobile-slot__body li {
+	display: flex;
+	justify-content: space-between;
+	padding: 6px 0;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 0.88rem;
+}
+
+/* Liste publique [cgt_sondages_liste] */
+.cgt-sondages-list-card__badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-bottom: 8px;
+}
+
+.cgt-sondages-list-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	font-size: 0.86rem;
+	color: var(--sond-muted);
+	margin: 0 0 8px;
+}
+
+@media (max-width: 767px) {
+	.cgt-sondages-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.cgt-sondages-card {
+		padding: 16px;
+	}
+
+	.cgt-sondages-matrix-wrap {
+		display: none;
+	}
+
+	.cgt-sondages-mobile-slots {
+		display: flex;
+	}
+
+	.cgt-sondages-slot-row {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.cgt-sondages-slot-row__choices {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.cgt-sondages-slot-btn span {
+		width: 100%;
+		padding: 8px 6px;
+		font-size: 0.84rem;
+	}
+}

@@ -1,0 +1,297 @@
+/* ==========================================================================
+   CGT Sondages & Inscriptions — Styles Back-Office WordPress
+   ========================================================================== */
+
+.cgt-sondages-admin {
+	max-width: 1280px;
+}
+
+.cgt-admin-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 16px 0 18px;
+}
+
+.cgt-admin-presets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+	margin-bottom: 22px;
+}
+
+.cgt-preset-card {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 10px;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.cgt-preset-card__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.cgt-preset-card__icon {
+	font-size: 20px;
+}
+
+.cgt-preset-card__desc {
+	margin: 0;
+	font-size: 12.5px;
+	color: #475569;
+	line-height: 1.4;
+}
+
+.cgt-admin-panel {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	padding: 18px 20px;
+	margin-bottom: 18px;
+}
+
+.cgt-admin-panel h2,
+.cgt-admin-panel h3 {
+	margin-top: 0;
+}
+
+.cgt-admin-nav-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	border-bottom: 2px solid #e2e8f0;
+	margin: 16px 0 20px;
+	padding-bottom: 0;
+}
+
+.cgt-admin-nav-tab {
+	padding: 10px 16px;
+	text-decoration: none;
+	font-weight: 600;
+	font-size: 13.5px;
+	color: #334155;
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: 8px 8px 0 0;
+	background: #f1f5f9;
+}
+
+.cgt-admin-nav-tab.is-active {
+	background: #ffffff;
+	color: #d20012;
+	border-color: #cbd5e1;
+	margin-bottom: -2px;
+	border-bottom: 2px solid #ffffff;
+}
+
+.cgt-status-pill {
+	display: inline-block;
+	padding: 3px 9px;
+	border-radius: 999px;
+	font-size: 11.5px;
+	font-weight: 700;
+}
+
+.cgt-status-pill--ouvert,
+.cgt-status-pill--confirme {
+	background: #dcfce7;
+	color: #166534;
+}
+
+.cgt-status-pill--brouillon,
+.cgt-status-pill--liste_attente {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.cgt-status-pill--clos,
+.cgt-status-pill--annule {
+	background: #fee2e2;
+	color: #991b1b;
+}
+
+.cgt-admin-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 16px;
+}
+
+.cgt-builder-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.cgt-builder-item {
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 12px;
+	background: #f8fafc;
+}
+
+.cgt-builder-item__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+	padding-bottom: 8px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.cgt-drag-handle {
+	cursor: grab;
+	font-weight: 700;
+	color: #64748b;
+	user-select: none;
+	padding: 2px 6px;
+	background: #e2e8f0;
+	border-radius: 4px;
+}
+
+.cgt-builder-item__fields {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 10px;
+}
+
+.cgt-builder-item__fields label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.cgt-builder-item__fields .is-full {
+	grid-column: 1 / -1;
+}
+
+/* KPIs Rapport */
+.cgt-report-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin-bottom: 18px;
+}
+
+.cgt-kpi-card {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-left: 4px solid #d20012;
+	border-radius: 8px;
+	padding: 14px;
+}
+
+.cgt-kpi-card__val {
+	font-size: 24px;
+	font-weight: 700;
+	color: #111827;
+}
+
+.cgt-kpi-card__lbl {
+	font-size: 12.5px;
+	color: #475569;
+	margin-top: 2px;
+}
+
+.cgt-export-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 12px 14px;
+	margin-bottom: 18px;
+}
+
+.cgt-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: flex-end;
+	margin-bottom: 16px;
+}
+
+.cgt-filter-bar label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.cgt-chart-card {
+	display: grid;
+	grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr);
+	gap: 16px;
+	align-items: start;
+}
+
+.cgt-chart-wrap {
+	position: relative;
+	min-height: 210px;
+}
+
+.cgt-fallback-bar {
+	margin-bottom: 8px;
+}
+
+.cgt-fallback-bar__track {
+	height: 8px;
+	background: #e2e8f0;
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.cgt-fallback-bar__fill {
+	height: 100%;
+	background: #d20012;
+}
+
+.cgt-roundcube-preview {
+	background: #f1f3f5;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	padding: 16px;
+	overflow-x: auto;
+}
+
+.cgt-code-textarea {
+	width: 100%;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	background: #0f172a;
+	color: #e2e8f0;
+	padding: 12px;
+	border-radius: 6px;
+}
+
+.cgt-copy-feedback {
+	display: inline-block;
+	margin-left: 8px;
+	color: #059669;
+	font-weight: 700;
+	font-size: 12.5px;
+}
+
+@media (max-width: 900px) {
+	.cgt-chart-card {
+		grid-template-columns: 1fr;
+	}
+}

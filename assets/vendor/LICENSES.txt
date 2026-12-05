@@ -1,0 +1,11 @@
+Bibliothèques open-source embarquées localement dans `cgt-wp-sondages` (zéro appel CDN au runtime) :
+
+1. Chart.js v4.4.7 (`chart.umd.min.js`)
+   - Source : https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js
+   - Dépôt : https://github.com/chartjs/Chart.js
+   - Licence : MIT (compatible GPL-2.0-or-later)
+
+2. SortableJS v1.15.6 (`sortable.min.js`)
+   - Source : https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js
+   - Dépôt : https://github.com/SortableJS/Sortable
+   - Licence : MIT (compatible GPL-2.0-or-later)

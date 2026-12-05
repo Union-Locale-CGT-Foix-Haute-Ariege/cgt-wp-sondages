@@ -1,0 +1,268 @@
+/* ==========================================================================
+   CGT Sondages & Inscriptions — Feuille d'impression A4 (Rapports & Émargement)
+   ========================================================================== */
+
+@page {
+	size: A4;
+	margin: 12mm;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	font-family: Arial, Helvetica, sans-serif;
+	color: #111827;
+	background: #f1f5f9;
+	font-size: 11pt;
+	line-height: 1.45;
+}
+
+.cgt-print-toolbar {
+	background: #1c1e21;
+	color: #ffffff;
+	padding: 12px 20px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+
+.cgt-print-toolbar__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+.cgt-print-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 8px 14px;
+	border-radius: 6px;
+	border: 1px solid #475569;
+	background: #334155;
+	color: #ffffff;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.cgt-print-btn--primary {
+	background: #d20012;
+	border-color: #d20012;
+}
+
+.cgt-print-btn--active {
+	background: #ffffff;
+	color: #111827;
+	border-color: #ffffff;
+}
+
+.cgt-print-sheet {
+	max-width: 210mm;
+	margin: 18px auto;
+	background: #ffffff;
+	padding: 14mm;
+	box-shadow: 0 4px 20px rgba(15, 23, 42, 0.1);
+}
+
+.cgt-print-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	padding-bottom: 12px;
+	border-bottom: 3px solid #d20012;
+	margin-bottom: 16px;
+}
+
+.cgt-print-header__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cgt-print-header__logo {
+	width: 46px;
+	height: 46px;
+	object-fit: contain;
+}
+
+.cgt-print-header__org {
+	font-size: 9pt;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #d20012;
+	letter-spacing: 0.4px;
+}
+
+.cgt-print-header__title {
+	margin: 2px 0 0;
+	font-size: 16pt;
+	line-height: 1.2;
+}
+
+.cgt-print-header__meta {
+	text-align: right;
+	font-size: 9pt;
+	color: #475569;
+}
+
+.cgt-print-badge {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-size: 8.5pt;
+	font-weight: 700;
+	background: #f1f5f9;
+	border: 1px solid #cbd5e1;
+	margin-bottom: 4px;
+}
+
+.cgt-print-badge--red {
+	background: #fef2f2;
+	color: #b91c1c;
+	border-color: #fca5a5;
+}
+
+.cgt-print-kpis {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.cgt-print-kpi {
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	padding: 8px 10px;
+	background: #f8fafc;
+	break-inside: avoid;
+}
+
+.cgt-print-kpi__val {
+	font-size: 14pt;
+	font-weight: 700;
+	color: #d20012;
+}
+
+.cgt-print-kpi__lbl {
+	font-size: 8.5pt;
+	color: #475569;
+}
+
+.cgt-print-section {
+	margin-bottom: 16px;
+	break-inside: avoid;
+}
+
+.cgt-print-section--allow-break {
+	break-inside: auto;
+}
+
+.cgt-print-section h2 {
+	margin: 0 0 8px;
+	font-size: 12pt;
+	border-left: 4px solid #d20012;
+	padding-left: 8px;
+	color: #111827;
+}
+
+.cgt-print-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 9.5pt;
+	margin-bottom: 8px;
+}
+
+.cgt-print-table thead {
+	display: table-header-group;
+}
+
+.cgt-print-table tr {
+	break-inside: avoid;
+}
+
+.cgt-print-table th,
+.cgt-print-table td {
+	border: 1px solid #cbd5e1;
+	padding: 6px 8px;
+	text-align: left;
+	vertical-align: top;
+}
+
+.cgt-print-table th {
+	background: #f1f5f9;
+	font-weight: 700;
+}
+
+.cgt-print-bar-track {
+	width: 100%;
+	height: 8px;
+	background: #e2e8f0;
+	border-radius: 999px;
+	overflow: hidden;
+	margin-top: 3px;
+}
+
+.cgt-print-bar-fill {
+	height: 100%;
+	background: #d20012;
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+.cgt-print-check-box {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 1.5px solid #111827;
+	border-radius: 3px;
+}
+
+.cgt-print-summary-strip {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	padding: 10px 12px;
+	margin-bottom: 14px;
+	font-size: 9.5pt;
+	break-inside: avoid;
+}
+
+.cgt-print-footer {
+	margin-top: 16px;
+	padding-top: 8px;
+	border-top: 1px solid #cbd5e1;
+	font-size: 8.5pt;
+	color: #64748b;
+	display: flex;
+	justify-content: space-between;
+}
+
+@media print {
+	body {
+		background: #ffffff;
+	}
+
+	.cgt-no-print {
+		display: none !important;
+	}
+
+	.cgt-print-sheet {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+}
