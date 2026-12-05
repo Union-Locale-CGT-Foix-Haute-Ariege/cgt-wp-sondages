@@ -3,6 +3,9 @@
  * Générateur 100 % autonome de blocs HTML <table> CSS inline pour Roundcube,
  * Thunderbird, Outlook et Gmail (aucun <form>, aucun <input>, aucun <style>).
  *
+ * Les blocs sont volontairement épurés (sans en-tête UL, ni logo, ni pied de page)
+ * pour s'intégrer directement dans vos modèles d'e-mails Roundcube existants.
+ *
  * @package CGT_WP_Sondages
  */
 
@@ -15,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class CGT_Sondages_Roundcube_HTML {
 
 	/**
-	 * Génère la carte HTML principale d'appel à inscription ou consultation (max-width: 552px).
+	 * Génère un bloc HTML épuré présentant l'événement/consultation et son bouton d'action (`max-width: 552px`).
 	 *
 	 * @param array<string, mixed> $campaign Campagne hydratée.
 	 * @param array<string, mixed> $counts   Compteurs optionnels.
@@ -26,22 +29,14 @@ class CGT_Sondages_Roundcube_HTML {
 			$counts = CGT_Sondages_DB::get_campaign_counts( $campaign );
 		}
 
-		$settings = CGT_Sondages_Plugin::get_settings();
-		$logo_url = trim( (string) ( $settings['logo_url'] ?? '' ) );
-		$url      = CGT_Sondages_Router::get_campaign_url( (string) $campaign['slug'] );
-
-		$mode_badge = match ( $campaign['mode'] ) {
-			'sondage' => 'CONSULTATION SYNDICALE',
-			'dates'   => 'SONDAGE DE DATES',
-			default   => 'INSCRIPTION OUVERTE',
-		};
+		$url = CGT_Sondages_Router::get_campaign_url( (string) $campaign['slug'] );
 
 		$cta_label = trim( (string) ( $options['cta_label'] ?? '' ) );
 		if ( '' === $cta_label ) {
 			$cta_label = match ( $campaign['mode'] ) {
-				'sondage' => 'Donner mon avis en ligne →',
+				'sondage' => 'Répondre au sondage →',
 				'dates'   => 'Indiquer mes disponibilités →',
-				default   => 'S\'inscrire maintenant →',
+				default   => 'S\'inscrire →',
 			};
 		}
 
@@ -62,18 +57,9 @@ class CGT_Sondages_Roundcube_HTML {
 			}
 		}
 
-		$html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:552px;margin:16px auto;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:10px;border-collapse:separate;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">';
-		$html .= '<tr><td style="background-color:#d20012;padding:16px 20px;border-radius:9px 9px 0 0;color:#ffffff;">';
-		$html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td valign="middle">';
-		$html .= '<div style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;opacity:0.92;">Union Locale CGT Foix Haute-Ariège • ' . esc_html( $mode_badge ) . '</div>';
-		$html .= '<div style="font-size:19px;font-weight:700;line-height:1.3;margin-top:4px;color:#ffffff;">' . esc_html( (string) $campaign['title'] ) . '</div>';
-		$html .= '</td>';
-		if ( '' !== $logo_url ) {
-			$html .= '<td width="46" align="right" valign="middle"><img src="' . esc_url( $logo_url ) . '" alt="CGT" width="40" height="40" style="display:block;border:0;border-radius:6px;background:#ffffff;padding:2px;" /></td>';
-		}
-		$html .= '</tr></table></td></tr>';
-
+		$html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:552px;margin:14px auto;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #d20012;border-radius:8px;border-collapse:separate;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">';
 		$html .= '<tr><td style="padding:18px 20px;font-size:14px;line-height:1.55;color:#1a1a1a;">';
+		$html .= '<div style="font-size:18px;font-weight:700;line-height:1.3;margin:0 0 12px 0;color:#111827;">' . esc_html( (string) $campaign['title'] ) . '</div>';
 
 		if ( '' !== $campaign['event_date_label'] || '' !== $campaign['location'] || '' !== $seats_txt ) {
 			$html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;margin-bottom:14px;"><tr><td style="padding:10px 12px;font-size:13px;line-height:1.6;color:#334155;">';
@@ -84,7 +70,7 @@ class CGT_Sondages_Roundcube_HTML {
 				$html .= '<div><strong>📍 Lieu :</strong> ' . esc_html( (string) $campaign['location'] ) . '</div>';
 			}
 			if ( '' !== $seats_txt ) {
-				$html .= '<div><strong>🎟️ Capacité :</strong> ' . esc_html( $seats_txt ) . '</div>';
+				$html .= '<div><strong>🎟️ Places :</strong> ' . esc_html( $seats_txt ) . '</div>';
 			}
 			$html .= '</td></tr></table>';
 		}
@@ -93,15 +79,11 @@ class CGT_Sondages_Roundcube_HTML {
 			$html .= '<p style="margin:0 0 16px 0;font-size:14px;line-height:1.55;color:#334155;">' . esc_html( $excerpt ) . '</p>';
 		}
 
-		$html .= '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:18px auto 10px auto;"><tr><td align="center" bgcolor="#d20012" style="border-radius:8px;">';
-		$html .= '<a href="' . esc_url( $url ) . '" target="_blank" style="display:inline-block;padding:13px 24px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">' . esc_html( $cta_label ) . '</a>';
+		$html .= '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:14px auto 8px auto;"><tr><td align="center" bgcolor="#d20012" style="border-radius:8px;">';
+		$html .= '<a href="' . esc_url( $url ) . '" target="_blank" style="display:inline-block;padding:12px 24px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:8px;">' . esc_html( $cta_label ) . '</a>';
 		$html .= '</td></tr></table>';
 
-		$html .= '<p style="margin:8px 0 0 0;font-size:12px;color:#64748b;text-align:center;word-break:break-all;">Si le bouton ne s\'affiche pas, ouvrez ce lien : <a href="' . esc_url( $url ) . '" style="color:#d20012;">' . esc_html( $url ) . '</a></p>';
-		$html .= '</td></tr>';
-
-		$html .= '<tr><td style="background-color:#f1f3f5;padding:10px 20px;border-top:1px solid #e2e8f0;border-radius:0 0 9px 9px;font-size:11px;color:#64748b;text-align:center;">';
-		$html .= 'Union Locale CGT Foix Haute-Ariège — <a href="' . esc_url( home_url( '/' ) ) . '" style="color:#d20012;text-decoration:none;">' . esc_html( home_url( '/' ) ) . '</a>';
+		$html .= '<p style="margin:8px 0 0 0;font-size:12px;color:#64748b;text-align:center;word-break:break-all;"><a href="' . esc_url( $url ) . '" style="color:#d20012;">' . esc_html( $url ) . '</a></p>';
 		$html .= '</td></tr></table>';
 
 		/**
@@ -111,7 +93,7 @@ class CGT_Sondages_Roundcube_HTML {
 	}
 
 	/**
-	 * Génère le bloc HTML « Sondage 1-clic » pour Roundcube si la 1ère question est fermée.
+	 * Génère le bloc HTML épuré « Sondage 1-clic » pour Roundcube si la 1ère question est fermée.
 	 * Chaque choix est un lien direct `/repondre/{slug}/?preselect={index}`.
 	 *
 	 * @param array<string, mixed> $campaign Campagne hydratée.
@@ -131,20 +113,16 @@ class CGT_Sondages_Roundcube_HTML {
 			return '';
 		}
 
-		$html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:552px;margin:16px auto;background-color:#ffffff;border:1px solid #cbd5e1;border-radius:10px;border-collapse:separate;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">';
-		$html .= '<tr><td style="background-color:#1c1e21;padding:14px 20px;border-radius:9px 9px 0 0;color:#ffffff;">';
-		$html .= '<div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#f87171;">Vote rapide en 1 clic • UL CGT Foix Haute-Ariège</div>';
-		$html .= '<div style="font-size:17px;font-weight:700;line-height:1.35;margin-top:4px;color:#ffffff;">' . esc_html( (string) $q0['label'] ) . '</div>';
-		$html .= '</td></tr>';
-
+		$html  = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:552px;margin:14px auto;background-color:#ffffff;border:1px solid #cbd5e1;border-top:4px solid #d20012;border-radius:8px;border-collapse:separate;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;">';
 		$html .= '<tr><td style="padding:18px 20px;">';
-		$html .= '<p style="margin:0 0 14px 0;font-size:13px;color:#475569;">Cliquez directement sur votre choix ci-dessous pour ouvrir le sondage pré-rempli :</p>';
+		$html .= '<div style="font-size:17px;font-weight:700;line-height:1.35;margin:0 0 8px 0;color:#111827;">' . esc_html( (string) $q0['label'] ) . '</div>';
+		$html .= '<p style="margin:0 0 12px 0;font-size:13px;color:#475569;">Cliquez directement sur votre choix :</p>';
 
 		foreach ( $opts as $idx => $opt_label ) {
 			$link  = CGT_Sondages_Router::get_campaign_url( (string) $campaign['slug'], array( 'preselect' => (int) $idx ) );
 			$html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:8px;"><tr>';
 			$html .= '<td bgcolor="#f8fafc" style="border:1.5px solid #cbd5e1;border-radius:8px;">';
-			$html .= '<a href="' . esc_url( $link ) . '" target="_blank" style="display:block;padding:12px 14px;font-size:14px;font-weight:700;color:#1a1a1a;text-decoration:none;">';
+			$html .= '<a href="' . esc_url( $link ) . '" target="_blank" style="display:block;padding:11px 14px;font-size:14px;font-weight:700;color:#1a1a1a;text-decoration:none;">';
 			$html .= '<span style="color:#d20012;margin-right:8px;">▸</span>' . esc_html( (string) $opt_label );
 			$html .= '</a></td></tr></table>';
 		}

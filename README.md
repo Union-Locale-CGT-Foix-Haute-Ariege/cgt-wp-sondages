@@ -3,7 +3,7 @@
 Plateforme WordPress autonome d'inscriptions (« 1 Référent + N Proches »), sondages / consultations syndicales (compatibles vote 1-clic par e-mail), sondages de dates façon Framadate, rapports analytiques imprimables A4, exports CSV et diffusion e-mail Roundcube pour l'Union Locale CGT Foix Haute-Ariège (`https://cgt-fha.fr/`).
 
 - **Dépôt GitHub officiel :** `https://github.com/Union-Locale-CGT-Foix-Haute-Ariege/cgt-wp-sondages`
-- **Version courante :** `1.0.0`
+- **Version courante :** `1.0.1`
 - **Prérequis :** WordPress 6.4+ (testé jusqu'à 6.9), PHP 8.3+, MySQL/MariaDB InnoDB.
 - **Licence :** GPL-2.0-or-later
 
@@ -71,7 +71,13 @@ L'extension embarque `CGT_Sondages_GitHub_Updater` pointant sur la branche `main
 
 ---
 
-## 6. Documentation technique (pour agents IA & mainteneurs)
+## 6. Historique des versions & Documentation technique
+
+### Nouveautés v1.0.1
+- Remplacement du champ texte libre de date d'événement par un véritable sélecteur calendrier (`input[type="date"]`) + horaire (`input[type="time"]`) avec formatage français automatique (et pré-remplissage depuis `cgt-wp-calendar`), appliqué aux 5 modèles et aux créneaux Framadate (heure de début + heure de fin).
+- Simplification des blocs HTML Roundcube (cartes principales et sondages 1-clic) : suppression de l'en-tête UL, du logo et du pied de page pour intégration directe dans les modèles d'e-mails existants.
+
+### Documentation technique (pour agents IA & mainteneurs)
 
 - [Architecture, SQL, JSON & Transactions](docs/ARCHITECTURE.md)
 - [Catalogue des Hooks, Filtres & Helpers PHP](docs/HOOKS_AND_FILTERS.md)

@@ -1,6 +1,6 @@
 # Architecture technique — `cgt-wp-sondages`
 
-Ce document décrit l'architecture exacte de l'extension `cgt-wp-sondages` (v1.0.0) telle qu'implémentée dans le code source.
+Ce document décrit l'architecture exacte de l'extension `cgt-wp-sondages` (v1.0.1) telle qu'implémentée dans le code source.
 
 ---
 
@@ -117,6 +117,8 @@ Version de schéma enregistrée dans l'option `cgt_sondages_db_version` (`1.0.0`
 
 ```json
 {
+  "event_date": "2026-12-18",
+  "event_time": "12:30",
   "referent_fields": {
     "first_name": { "enabled": true, "required": true, "label": "Prénom" },
     "last_name":  { "enabled": true, "required": true, "label": "Nom" },
@@ -134,7 +136,7 @@ Version de schéma enregistrée dans l'option `cgt_sondages_db_version` (`1.0.0`
     { "id": "q_1", "label": "Votre avis ?", "type": "radio", "required": true, "placeholder": "", "help": "", "options": ["Pour", "Contre"] }
   ],
   "date_slots": [
-    { "id": "slot_1", "date": "2026-06-18", "time": "14:00 - 16:30", "label": "Jeudi 18/06 · 14h00" }
+    { "id": "slot_1", "date": "2026-06-18", "time": "14:00", "end_time": "16:30", "label": "Jeudi 18 juin 2026 de 14h00 à 16h30" }
   ],
   "identity_mode": "identified",
   "prevent_duplicate": false,

@@ -147,6 +147,8 @@ class CGT_Sondages_DB {
 		$mode = self::sanitize_mode( $mode );
 
 		$base = array(
+			'event_date'              => '',
+			'event_time'              => '',
 			'referent_fields'         => array(
 				'first_name' => array( 'enabled' => true, 'required' => true, 'label' => 'Prénom' ),
 				'last_name'  => array( 'enabled' => true, 'required' => true, 'label' => 'Nom' ),
@@ -249,21 +251,24 @@ class CGT_Sondages_DB {
 				if ( ! is_array( $slot ) ) {
 					continue;
 				}
-				$slot_id    = self::sanitize_field_id( (string) ( $slot['id'] ?? '' ), 'slot_' . $idx );
-				$date_val   = sanitize_text_field( (string) ( $slot['date'] ?? '' ) );
-				$time_val   = sanitize_text_field( (string) ( $slot['time'] ?? '' ) );
-				$label_val  = sanitize_text_field( (string) ( $slot['label'] ?? '' ) );
-				if ( '' === $label_val && '' === $date_val && '' === $time_val ) {
+				$slot_id   = self::sanitize_field_id( (string) ( $slot['id'] ?? '' ), 'slot_' . $idx );
+				$date_val  = self::sanitize_date_ymd( (string) ( $slot['date'] ?? '' ) );
+				$time_val  = self::sanitize_time_hm( (string) ( $slot['time'] ?? '' ) );
+				$end_val   = self::sanitize_time_hm( (string) ( $slot['end_time'] ?? '' ) );
+				$label_val = sanitize_text_field( (string) ( $slot['label'] ?? '' ) );
+
+				if ( '' === $date_val && '' === $label_val && '' === $time_val ) {
 					continue;
 				}
-				if ( '' === $label_val ) {
-					$label_val = trim( $date_val . ( '' !== $time_val ? ' · ' . $time_val : '' ) );
+				if ( '' !== $date_val ) {
+					$label_val = self::format_event_date_label( $date_val, $time_val, $end_val );
 				}
 				$date_slots[] = array(
-					'id'    => $slot_id,
-					'date'  => $date_val,
-					'time'  => $time_val,
-					'label' => $label_val,
+					'id'       => $slot_id,
+					'date'     => $date_val,
+					'time'     => $time_val,
+					'end_time' => $end_val,
+					'label'    => $label_val,
 				);
 				++$idx;
 			}
@@ -274,7 +279,12 @@ class CGT_Sondages_DB {
 			$identity_mode = 'identified';
 		}
 
+		$event_date = self::sanitize_date_ymd( (string) ( $raw_config['event_date'] ?? '' ) );
+		$event_time = self::sanitize_time_hm( (string) ( $raw_config['event_time'] ?? '' ) );
+
 		return array(
+			'event_date'              => $event_date,
+			'event_time'              => $event_time,
 			'referent_fields'         => $ref_fields,
 			'referent_extra_fields'   => $extra_fields,
 			'participant_fields'      => $participant_fields,
@@ -587,12 +597,16 @@ class CGT_Sondages_DB {
 		$calendar_event_id = ! empty( $data['calendar_event_id'] ) ? absint( $data['calendar_event_id'] ) : null;
 		$config            = self::normalize_config( $data['config'] ?? ( $data['config_json'] ?? array() ), $mode );
 
+		$event_date_label = '' !== $config['event_date']
+			? self::format_event_date_label( (string) $config['event_date'], (string) $config['event_time'] )
+			: self::sanitize_nullable_text( $data['event_date_label'] ?? null, 160 );
+
 		$record = array(
 			'slug'                 => $slug,
 			'title'                => $title,
 			'description'          => wp_kses_post( (string) ( $data['description'] ?? '' ) ),
 			'location'             => self::sanitize_nullable_text( $data['location'] ?? null, 255 ),
-			'event_date_label'     => self::sanitize_nullable_text( $data['event_date_label'] ?? null, 160 ),
+			'event_date_label'     => '' !== (string) $event_date_label ? $event_date_label : null,
 			'mode'                 => $mode,
 			'status'               => $status,
 			'visibility'           => $visibility,
@@ -1572,5 +1586,65 @@ class CGT_Sondages_DB {
 			$raw .= ':00';
 		}
 		return preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $raw ) ? $raw : null;
+	}
+
+	/**
+	 * Formate une date (`YYYY-MM-DD`) et des horaires (`HH:MM`) en libellé français lisible.
+	 */
+	public static function format_event_date_label( string $date, string $time = '', string $end_time = '' ): string {
+		$date     = self::sanitize_date_ymd( $date );
+		$time     = self::sanitize_time_hm( $time );
+		$end_time = self::sanitize_time_hm( $end_time );
+
+		if ( '' === $date ) {
+			return '';
+		}
+
+		$dt = DateTimeImmutable::createFromFormat( 'Y-m-d', $date, wp_timezone() );
+		if ( ! $dt instanceof DateTimeImmutable ) {
+			return '';
+		}
+
+		$weekdays = array( 'Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi' );
+		$months   = array(
+			1  => 'janvier',
+			2  => 'février',
+			3  => 'mars',
+			4  => 'avril',
+			5  => 'mai',
+			6  => 'juin',
+			7  => 'juillet',
+			8  => 'août',
+			9  => 'septembre',
+			10 => 'octobre',
+			11 => 'novembre',
+			12 => 'décembre',
+		);
+
+		$day_name   = $weekdays[ (int) $dt->format( 'w' ) ] ?? '';
+		$month_name = $months[ (int) $dt->format( 'n' ) ] ?? '';
+		$base       = sprintf( '%s %s %s %s', $day_name, $dt->format( 'j' ), $month_name, $dt->format( 'Y' ) );
+
+		if ( '' !== $time && '' !== $end_time ) {
+			return sprintf( '%s de %s à %s', $base, str_replace( ':', 'h', $time ), str_replace( ':', 'h', $end_time ) );
+		}
+		if ( '' !== $time ) {
+			return sprintf( '%s à %s', $base, str_replace( ':', 'h', $time ) );
+		}
+		return $base;
+	}
+
+	private static function sanitize_date_ymd( string $raw ): string {
+		$raw = trim( $raw );
+		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) ) {
+			return '';
+		}
+		$parts = explode( '-', $raw );
+		return checkdate( (int) $parts[1], (int) $parts[2], (int) $parts[0] ) ? $raw : '';
+	}
+
+	private static function sanitize_time_hm( string $raw ): string {
+		$raw = trim( $raw );
+		return preg_match( '/^(?:[01]\d|2[0-3]):[0-5]\d$/', $raw ) ? $raw : '';
 	}
 }

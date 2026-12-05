@@ -446,8 +446,17 @@ class CGT_Sondages_Admin {
 							</td>
 						</tr>
 						<tr>
-							<th><label for="cgt_date_lbl">Date affichée</label></th>
-							<td><input id="cgt_date_lbl" type="text" name="event_date_label" class="regular-text" value="<?php echo esc_attr( (string) $campaign['event_date_label'] ); ?>" placeholder="Ex: Samedi 14 juin à 12h30" /></td>
+							<th><label for="cgt_event_date">Date &amp; Horaire</label></th>
+							<td>
+								<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+									<input id="cgt_event_date" type="date" name="config[event_date]" value="<?php echo esc_attr( (string) ( $config['event_date'] ?? '' ) ); ?>" />
+									<input id="cgt_event_time" type="time" name="config[event_time]" value="<?php echo esc_attr( (string) ( $config['event_time'] ?? '' ) ); ?>" />
+									<button type="button" class="button button-small" data-cgt-clear-event-date>Effacer</button>
+								</div>
+								<p class="description">
+									Aperçu affiché : <strong data-cgt-event-date-preview><?php echo esc_html( '' !== (string) $campaign['event_date_label'] ? (string) $campaign['event_date_label'] : 'Aucune date définie' ); ?></strong>
+								</p>
+							</td>
 						</tr>
 						<tr>
 							<th><label for="cgt_loc">Lieu</label></th>
@@ -514,7 +523,17 @@ class CGT_Sondages_Admin {
 									<select id="cgt_cal_id" name="calendar_event_id" class="regular-text">
 										<option value="">— Aucun lien agenda —</option>
 										<?php foreach ( $cal_events as $ev ) : ?>
-											<option value="<?php echo (int) $ev['id']; ?>" <?php selected( (int) ( $campaign['calendar_event_id'] ?? 0 ), (int) $ev['id'] ); ?>>
+											<?php
+											$ev_date = strlen( (string) $ev['start'] ) >= 10 ? substr( (string) $ev['start'], 0, 10 ) : '';
+											$ev_time = strlen( (string) $ev['start'] ) >= 16 ? substr( (string) $ev['start'], 11, 5 ) : '';
+											?>
+											<option
+												value="<?php echo (int) $ev['id']; ?>"
+												data-cal-date="<?php echo esc_attr( $ev_date ); ?>"
+												data-cal-time="<?php echo esc_attr( $ev_time ); ?>"
+												data-cal-location="<?php echo esc_attr( (string) $ev['location'] ); ?>"
+												<?php selected( (int) ( $campaign['calendar_event_id'] ?? 0 ), (int) $ev['id'] ); ?>
+											>
 												<?php echo esc_html( $ev['title'] . ( '' !== $ev['start'] ? ' (' . substr( $ev['start'], 0, 10 ) . ')' : '' ) ); ?>
 											</option>
 										<?php endforeach; ?>
@@ -1039,7 +1058,7 @@ class CGT_Sondages_Admin {
 
 		<div class="cgt-admin-panel">
 			<h2>Bloc HTML prêt pour Roundcube (mode <code>&lt;&gt; Code source</code>)</h2>
-			<p class="description">100 % tableaux <code>&lt;table&gt;</code> CSS inline (<code>max-width: 552px</code>, aucun formulaire ni script). Dans Roundcube, cliquez sur l'icône <strong>&lt;&gt; Code source</strong> de l'éditeur HTML et collez le bloc ci-dessous.</p>
+			<p class="description">100 % tableaux <code>&lt;table&gt;</code> CSS inline (<code>max-width: 552px</code>), volontairement sans en-tête ni logo UL afin de s'insérer directement dans vos modèles d'e-mails Roundcube existants. Cliquez sur <strong>&lt;&gt; Code source</strong> dans Roundcube et collez le bloc ci-dessous.</p>
 			<div class="cgt-admin-grid-2">
 				<div>
 					<textarea id="cgt-share-roundcube" rows="14" class="cgt-code-textarea" readonly><?php echo esc_textarea( $roundcube_html ); ?></textarea>
@@ -1237,7 +1256,7 @@ class CGT_Sondages_Admin {
 				'slug'                 => wp_unslash( $_POST['slug'] ?? '' ),
 				'description'          => wp_unslash( $_POST['description'] ?? '' ),
 				'location'             => wp_unslash( $_POST['location'] ?? '' ),
-				'event_date_label'     => wp_unslash( $_POST['event_date_label'] ?? '' ),
+				'event_date_label'     => '',
 				'mode'                 => $mode,
 				'status'               => wp_unslash( $_POST['status'] ?? 'brouillon' ),
 				'visibility'           => wp_unslash( $_POST['visibility'] ?? 'public' ),

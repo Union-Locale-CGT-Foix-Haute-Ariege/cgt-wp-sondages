@@ -19,9 +19,10 @@ class CGT_Sondages_Presets {
 	 * @return array<string, array<string, mixed>>
 	 */
 	public static function get_presets(): array {
-		$d1 = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
-		$d2 = wp_date( 'Y-m-d', strtotime( '+9 days' ) );
-		$d3 = wp_date( 'Y-m-d', strtotime( '+12 days' ) );
+		$d1  = wp_date( 'Y-m-d', strtotime( '+7 days' ) );
+		$d2  = wp_date( 'Y-m-d', strtotime( '+9 days' ) );
+		$d3  = wp_date( 'Y-m-d', strtotime( '+12 days' ) );
+		$sat = wp_date( 'Y-m-d', strtotime( 'next saturday' ) );
 
 		$presets = array(
 			'repas_ul'          => array(
@@ -33,7 +34,7 @@ class CGT_Sondages_Presets {
 				'title'                => 'Repas fraternel de l\'Union Locale CGT',
 				'description'          => '<p>Inscrivez-vous ainsi que vos proches en quelques secondes. Merci de préciser les choix de menu pour chaque convive.</p>',
 				'location'             => 'Bourse du Travail — Foix',
-				'event_date_label'     => 'Samedi à 12h30',
+				'event_date_label'     => '',
 				'status'               => 'brouillon',
 				'visibility'           => 'public',
 				'max_capacity'         => 80,
@@ -44,6 +45,8 @@ class CGT_Sondages_Presets {
 				'allow_self_edit'      => 1,
 				'retention_days'       => 90,
 				'config'               => array(
+					'event_date'         => $sat,
+					'event_time'         => '12:30',
 					'participant_fields' => array(
 						array(
 							'id'       => 'entree',
@@ -87,7 +90,7 @@ class CGT_Sondages_Presets {
 				'title'                => 'Réservation bus — Mobilisation unitaire',
 				'description'          => '<p>Réservez vos places dans le car affrété par l\'Union Locale. Vous pouvez inscrire plusieurs camarades ou proches en une seule fois.</p>',
 				'location'             => 'Départ Ariège (plusieurs arrêts)',
-				'event_date_label'     => 'Départ matinal — horaires confirmés par mail',
+				'event_date_label'     => '',
 				'status'               => 'brouillon',
 				'visibility'           => 'public',
 				'max_capacity'         => 55,
@@ -98,6 +101,8 @@ class CGT_Sondages_Presets {
 				'allow_self_edit'      => 1,
 				'retention_days'       => 60,
 				'config'               => array(
+					'event_date'         => $d1,
+					'event_time'         => '07:30',
 					'participant_fields' => array(
 						array(
 							'id'       => 'arret_bus',
@@ -127,7 +132,7 @@ class CGT_Sondages_Presets {
 				'title'                => 'Inscription — Assemblée Générale / Stage syndical',
 				'description'          => '<p>Merci de confirmer votre participation afin d\'organiser l\'accueil, les documents et le repas du midi.</p>',
 				'location'             => 'Bourse du Travail — Foix',
-				'event_date_label'     => 'Journée complète (9h00 – 17h00)',
+				'event_date_label'     => '',
 				'status'               => 'brouillon',
 				'visibility'           => 'public',
 				'max_capacity'         => 40,
@@ -138,6 +143,8 @@ class CGT_Sondages_Presets {
 				'allow_self_edit'      => 1,
 				'retention_days'       => 90,
 				'config'               => array(
+					'event_date'         => $d2,
+					'event_time'         => '09:00',
 					'participant_fields' => array(
 						array(
 							'id'       => 'dejeuner',
@@ -241,28 +248,32 @@ class CGT_Sondages_Presets {
 					),
 					'date_slots'          => array(
 						array(
-							'id'    => 'slot_1',
-							'date'  => $d1,
-							'time'  => '14:00 - 16:30',
-							'label' => wp_date( 'l d/m', strtotime( $d1 ) ) . ' · 14h00',
+							'id'       => 'slot_1',
+							'date'     => $d1,
+							'time'     => '14:00',
+							'end_time' => '16:30',
+							'label'    => CGT_Sondages_DB::format_event_date_label( $d1, '14:00', '16:30' ),
 						),
 						array(
-							'id'    => 'slot_2',
-							'date'  => $d1,
-							'time'  => '17:30 - 19:30',
-							'label' => wp_date( 'l d/m', strtotime( $d1 ) ) . ' · 17h30',
+							'id'       => 'slot_2',
+							'date'     => $d1,
+							'time'     => '17:30',
+							'end_time' => '19:30',
+							'label'    => CGT_Sondages_DB::format_event_date_label( $d1, '17:30', '19:30' ),
 						),
 						array(
-							'id'    => 'slot_3',
-							'date'  => $d2,
-							'time'  => '18:00 - 20:00',
-							'label' => wp_date( 'l d/m', strtotime( $d2 ) ) . ' · 18h00',
+							'id'       => 'slot_3',
+							'date'     => $d2,
+							'time'     => '18:00',
+							'end_time' => '20:00',
+							'label'    => CGT_Sondages_DB::format_event_date_label( $d2, '18:00', '20:00' ),
 						),
 						array(
-							'id'    => 'slot_4',
-							'date'  => $d3,
-							'time'  => '09:30 - 12:00',
-							'label' => wp_date( 'l d/m', strtotime( $d3 ) ) . ' · 09h30',
+							'id'       => 'slot_4',
+							'date'     => $d3,
+							'time'     => '09:30',
+							'end_time' => '12:00',
+							'label'    => CGT_Sondages_DB::format_event_date_label( $d3, '09:30', '12:00' ),
 						),
 					),
 				),

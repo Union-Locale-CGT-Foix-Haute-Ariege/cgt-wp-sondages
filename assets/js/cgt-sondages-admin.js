@@ -12,11 +12,32 @@
 			.replace(/>/g, '&gt;');
 	}
 
+	function formatFrenchDate(dateStr, timeStr, endTimeStr) {
+		if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+		const parts = dateStr.split('-').map(Number);
+		const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+		if (isNaN(dt.getTime())) return '';
+		const days = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+		const months = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+		let txt = days[dt.getDay()] + ' ' + dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear();
+		const t1 = (timeStr || '').trim();
+		const t2 = (endTimeStr || '').trim();
+		if (t1 && t2) {
+			txt += ' de ' + t1.replace(':', 'h') + ' à ' + t2.replace(':', 'h');
+		} else if (t1) {
+			txt += ' à ' + t1.replace(':', 'h');
+		}
+		return txt;
+	}
+
 	function createFieldCard(item, kind) {
 		const div = document.createElement('div');
 		div.className = 'cgt-builder-item';
 
 		if (kind === 'slot') {
+			const normalizedTime = /^\d{2}:\d{2}$/.test(item.time || '') ? item.time : '';
+			const normalizedEnd = /^\d{2}:\d{2}$/.test(item.end_time || '') ? item.end_time : '';
+			const preview = formatFrenchDate(item.date || '', normalizedTime, normalizedEnd) || (item.label || '');
 			div.innerHTML =
 				'<div class="cgt-builder-item__bar">' +
 					'<span class="cgt-drag-handle" title="Glisser pour réordonner">⠿ Créneau</span>' +
@@ -29,10 +50,23 @@
 				'</div>' +
 				'<div class="cgt-builder-item__fields">' +
 					'<input type="hidden" data-k="id" value="' + escAttr(item.id || '') + '" />' +
-					'<label>Date (AAAA-MM-JJ)<input type="date" data-k="date" value="' + escAttr(item.date || '') + '" /></label>' +
-					'<label>Horaire / précision<input type="text" data-k="time" value="' + escAttr(item.time || '') + '" placeholder="14h00 - 16h30" /></label>' +
-					'<label class="is-full">Libellé affiché<input type="text" data-k="label" value="' + escAttr(item.label || '') + '" placeholder="Jeudi 18/06 · 14h00" /></label>' +
+					'<label>Date (calendrier)<input type="date" data-k="date" value="' + escAttr(item.date || '') + '" /></label>' +
+					'<label>Heure de début<input type="time" data-k="time" value="' + escAttr(normalizedTime) + '" /></label>' +
+					'<label>Heure de fin (opt.)<input type="time" data-k="end_time" value="' + escAttr(normalizedEnd) + '" /></label>' +
+					'<label class="is-full">Libellé généré<input type="text" data-k="label" value="' + escAttr(preview) + '" readonly style="background:#f1f5f9;" /></label>' +
 				'</div>';
+
+			const dInp = div.querySelector('[data-k="date"]');
+			const tInp = div.querySelector('[data-k="time"]');
+			const eInp = div.querySelector('[data-k="end_time"]');
+			const lInp = div.querySelector('[data-k="label"]');
+			function syncSlotLabel() {
+				const formatted = formatFrenchDate(dInp.value, tInp.value, eInp.value);
+				if (formatted) lInp.value = formatted;
+			}
+			[dInp, tInp, eInp].forEach((el) => {
+				if (el) el.addEventListener('change', syncSlotLabel);
+			});
 			return div;
 		}
 
@@ -105,13 +139,16 @@
 			if (kind === 'slot') {
 				const date = (card.querySelector('[data-k="date"]') || {}).value || '';
 				const time = (card.querySelector('[data-k="time"]') || {}).value || '';
+				const endTime = (card.querySelector('[data-k="end_time"]') || {}).value || '';
 				const label = (card.querySelector('[data-k="label"]') || {}).value || '';
 				if (!date && !time && !label) return;
+				const autoLbl = formatFrenchDate(date.trim(), time.trim(), endTime.trim());
 				out.push({
 					id: (card.querySelector('[data-k="id"]') || {}).value || '',
 					date: date.trim(),
 					time: time.trim(),
-					label: label.trim() || (date + (time ? ' · ' + time : ''))
+					end_time: endTime.trim(),
+					label: autoLbl || label.trim()
 				});
 			} else {
 				const label = ((card.querySelector('[data-k="label"]') || {}).value || '').trim();
@@ -189,7 +226,8 @@
 						required: ((itemEl.querySelector('[data-k="required"]') || {}).value || '0') === '1',
 						options: ((itemEl.querySelector('[data-k="options"]') || {}).value || '').split(/\r?\n/),
 						date: (itemEl.querySelector('[data-k="date"]') || {}).value || '',
-						time: (itemEl.querySelector('[data-k="time"]') || {}).value || ''
+						time: (itemEl.querySelector('[data-k="time"]') || {}).value || '',
+						end_time: (itemEl.querySelector('[data-k="end_time"]') || {}).value || ''
 					};
 					itemEl.after(createFieldCard(cloneData, cfg.kind));
 				}
@@ -250,8 +288,49 @@
 		});
 	}
 
+	function initEventDatePicker() {
+		const dateInp = document.getElementById('cgt_event_date');
+		const timeInp = document.getElementById('cgt_event_time');
+		const preview = document.querySelector('[data-cgt-event-date-preview]');
+		const clearBtn = document.querySelector('[data-cgt-clear-event-date]');
+		const calSel = document.getElementById('cgt_cal_id');
+		const locInp = document.getElementById('cgt_loc');
+
+		function updatePreview() {
+			if (!preview || !dateInp) return;
+			const formatted = formatFrenchDate(dateInp.value, timeInp ? timeInp.value : '', '');
+			preview.textContent = formatted || 'Aucune date définie';
+		}
+
+		if (dateInp) dateInp.addEventListener('change', updatePreview);
+		if (timeInp) timeInp.addEventListener('change', updatePreview);
+
+		if (clearBtn) {
+			clearBtn.addEventListener('click', () => {
+				if (dateInp) dateInp.value = '';
+				if (timeInp) timeInp.value = '';
+				updatePreview();
+			});
+		}
+
+		if (calSel) {
+			calSel.addEventListener('change', () => {
+				const opt = calSel.options[calSel.selectedIndex];
+				if (!opt || !opt.value) return;
+				const calDate = opt.dataset.calDate || '';
+				const calTime = opt.dataset.calTime || '';
+				const calLoc = opt.dataset.calLocation || '';
+				if (dateInp && calDate && !dateInp.value) dateInp.value = calDate;
+				if (timeInp && calTime && !timeInp.value) timeInp.value = calTime;
+				if (locInp && calLoc && !locInp.value.trim()) locInp.value = calLoc;
+				updatePreview();
+			});
+		}
+	}
+
 	document.addEventListener('DOMContentLoaded', () => {
 		initBuilder();
+		initEventDatePicker();
 		initCopyButtons();
 	});
 })();
